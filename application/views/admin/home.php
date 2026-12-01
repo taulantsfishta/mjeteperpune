@@ -277,17 +277,198 @@
         }
     }
 
+
+    /* =========================================
+   NJOFTIMET E REGJISTRIMIT - DESKTOP
+========================================= */
+
     .vehicle-registration-alert-desktop {
         display: block;
     }
 
-    /* Fshehe në telefon dhe tablet/iPad */
+    /* Butoni ne anen e majte */
+    .vehicle-notification-toggle {
+        position: fixed;
+        right: 20px;
+        left: auto;
+        top: 115px;
+        z-index: 1040;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 54px;
+        height: 48px;
+
+        background: #dc3545;
+        color: #fff;
+
+        border: none;
+        border-radius: 10px;
+
+        box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+
+        cursor: pointer;
+        font-size: 21px;
+    }
+
+    .vehicle-notification-toggle:hover {
+        background: #bd2130;
+    }
+
+    .vehicle-notification-count {
+        position: absolute;
+        top: -7px;
+        right: -7px;
+
+        background: #fff;
+        color: #dc3545;
+
+        border: 2px solid #dc3545;
+        border-radius: 20px;
+
+        min-width: 23px;
+        height: 23px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 0 5px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    /* Paneli qe hapet */
+    .vehicle-notification-panel {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        right: auto;
+
+        transform: translate(-50%, -50%);
+
+        width: 480px;
+        max-width: calc(100vw - 40px);
+        max-height: 80vh;
+
+        background: #fff;
+        border: 1px solid #e3e7eb;
+        border-radius: 12px;
+
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+
+        z-index: 1061;
+        overflow: hidden;
+        flex-direction: column;
+    }
+
+    .vehicle-notification-panel:not([hidden]) {
+        display: flex;
+    }
+
+    .vehicle-notification-panel[hidden] {
+        display: none !important;
+    }
+
+    /* Header */
+    .vehicle-notification-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        background: #f8fafc;
+        padding: 14px 15px;
+
+        border-bottom: 1px solid #eee;
+
+        font-size: 13px;
+    }
+
+    .vehicle-notification-close {
+        background: transparent;
+        border: none;
+
+        font-size: 26px;
+        line-height: 1;
+
+        color: #777;
+        cursor: pointer;
+    }
+
+    /* Lista e njoftimeve */
+    .vehicle-notification-body {
+        overflow-y: auto;
+        padding: 0 15px;
+    }
+
+    .vehicle-notification-item {
+        padding: 13px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .vehicle-notification-item:last-child {
+        border-bottom: none;
+    }
+
+    .vehicle-notification-plate {
+        font-size: 16px;
+        font-weight: 700;
+        color: #222;
+    }
+
+    .vehicle-notification-model {
+        color: #666;
+        font-size: 12px;
+        margin-top: 3px;
+    }
+
+    .vehicle-notification-date {
+        color: #555;
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .vehicle-notification-status {
+        font-weight: 700;
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .vehicle-notification-days {
+        font-size: 12px;
+        color: #555;
+        margin-top: 3px;
+    }
+
+    /* Footer */
+    .vehicle-notification-footer {
+        padding: 12px 15px;
+        border-top: 1px solid #eee;
+        text-align: center;
+        background: #fafafa;
+    }
+
+    /* Mos e shfaq ne telefon dhe iPad */
     @media (max-width: 1024px) {
         .vehicle-registration-alert-desktop {
             display: none !important;
         }
     }
+
+    .vehicle-notification-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 1060;
+    }
+
+    .vehicle-notification-backdrop[hidden] {
+        display: none !important;
+    }
 </style>
+
 
 
 <?php if (
@@ -297,224 +478,167 @@
 
     <div class="vehicle-registration-alert-desktop">
 
-        <div class="row mb-3 background-blur">
+        <!-- BUTONI I NJOFTIMEVE -->
+        <button
+            type="button"
+            id="vehicleNotificationToggle"
+            class="vehicle-notification-toggle"
+            aria-expanded="false"
+            aria-controls="vehicleNotificationPanel"
+            title="Njoftimet e regjistrimit">
 
-            <div class="col-md-12">
+            <i class="fa fa-bell"></i>
 
-                <div
-                    style="
-                    background:#fff;
-                    border:1px solid #e3e7eb;
-                    border-left:5px solid #dc3545;
-                    border-radius:8px;
-                    padding:15px 18px;
-                    box-shadow:0 2px 8px rgba(0,0,0,.05);
-                ">
+            <span class="vehicle-notification-count">
+                <?php echo count($vehicle_registration_alerts); ?>
+            </span>
 
-                    <div
-                        style="
-                        display:flex;
-                        justify-content:space-between;
-                        align-items:center;
-                        margin-bottom:12px;
-                    ">
+        </button>
 
-                        <h4 style="margin:0; font-weight:600;">
+        <!-- PANELI I NJOFTIMEVE -->
+        <div id="vehicleNotificationBackdrop"
+            class="vehicle-notification-backdrop"
+            hidden>
+        </div>
+        <div
+            id="vehicleNotificationPanel"
+            class="vehicle-notification-panel"
+            role="region"
+            aria-label="Njoftimet e regjistrimit"
+            hidden>
 
-                            <i
-                                class="fa fa-exclamation-triangle"
-                                style="color:#dc3545;">
-                            </i>
+            <div class="vehicle-notification-header">
 
-                            REGJISTRIMET E VETURAVE
+                <strong>
+                    <i class="fa fa-car"></i>
+                    REGJISTRIMET E VETURAVE
+                </strong>
 
-                        </h4>
+                <button
+                    type="button"
+                    id="vehicleNotificationClose"
+                    class="vehicle-notification-close"
+                    aria-label="Mbyll njoftimet">
+                    &times;
+                </button>
 
+            </div>
 
-                        <a
-                            href="<?php echo base_url('admin/vehicles'); ?>"
-                            class="btn btn-sm btn-outline-primary">
+            <div class="vehicle-notification-body">
 
-                            <i class="fa fa-car"></i>
-                            Shiko veturat
+                <?php
+                $today = new DateTime('today');
+                ?>
 
-                        </a>
+                <?php foreach ($vehicle_registration_alerts as $vehicle): ?>
 
-                    </div>
+                    <?php
+                    $expiry = new DateTime(
+                        $vehicle['registration_expiry']
+                    );
 
+                    $daysRemaining = (int)
+                    $today->diff($expiry)->format('%r%a');
 
-                    <?php foreach ($vehicle_registration_alerts as $vehicle): ?>
+                    if ($daysRemaining < 0) {
 
-                        <?php
+                        $message = 'REGJISTRIMI KA SKADUAR';
+                        $color = '#dc3545';
 
-                        $today = new DateTime();
-                        $expiry = new DateTime(
-                            $vehicle['registration_expiry']
-                        );
+                        $daysText = abs($daysRemaining)
+                            . ' ditë me vonesë';
+                    } elseif ($daysRemaining == 0) {
 
-                        $daysRemaining = (int)
-                        $today->diff($expiry)->format('%r%a');
+                        $message = 'SKADON SOT';
+                        $color = '#dc3545';
+                        $daysText = 'Sot';
+                    } elseif ($daysRemaining <= 5) {
 
+                        $message = 'REGJISTRIM URGJENT';
+                        $color = '#dc3545';
 
-                        if ($daysRemaining < 0) {
+                        $daysText = $daysRemaining
+                            . ' ditë të mbetura';
+                    } else {
 
-                            $message =
-                                'REGJISTRIMI KA SKADUAR';
+                        $message = 'AFATI PO AFROHET';
+                        $color = '#f0ad4e';
 
-                            $color = '#dc3545';
+                        $daysText = $daysRemaining
+                            . ' ditë të mbetura';
+                    }
+                    ?>
 
-                            $daysText =
-                                abs($daysRemaining) .
-                                ' ditë me vonesë';
-                        } elseif ($daysRemaining == 0) {
+                    <div class="vehicle-notification-item">
 
-                            $message =
-                                'REGJISTRIMI SKADON SOT';
+                        <div class="vehicle-notification-plate">
+                            <?php echo htmlspecialchars(
+                                $vehicle['plate_number'],
+                                ENT_QUOTES,
+                                'UTF-8'
+                            ); ?>
+                        </div>
 
-                            $color = '#dc3545';
+                        <div class="vehicle-notification-model">
 
-                            $daysText = 'Sot';
-                        } elseif ($daysRemaining <= 15) {
-
-                            $message =
-                                'REGJISTRIM URGJENT';
-
-                            $color = '#dc3545';
-
-                            $daysText =
-                                $daysRemaining .
-                                ' ditë të mbetura';
-                        } else {
-
-                            $message =
-                                'AFATI I REGJISTRIMIT PO AFROHET';
-
-                            $color = '#f0ad4e';
-
-                            $daysText =
-                                $daysRemaining .
-                                ' ditë të mbetura';
-                        }
-
-                        ?>
-
-
-                        <div
-                            style="
-                            border-top:1px solid #eee;
-                            padding:12px 0;
-                            display:flex;
-                            justify-content:space-between;
-                            align-items:center;
-                            gap:15px;
-                            flex-wrap:wrap;
-                        ">
-
-                            <div>
-
-                                <strong
-                                    style="
-                                    font-size:16px;
-                                    color:#222;
-                                ">
-
-                                    <?php
-                                    echo htmlspecialchars(
-                                        $vehicle['plate_number']
-                                    );
-                                    ?>
-
-                                </strong>
-
-
-                                <?php if (
-                                    !empty($vehicle['brand']) ||
-                                    !empty($vehicle['model'])
-                                ): ?>
-
-                                    <span
-                                        style="
-                                        color:#777;
-                                        margin-left:8px;
-                                    ">
-
-                                        <?php
-                                        echo htmlspecialchars(
-                                            trim(
-                                                $vehicle['brand'] .
-                                                    ' ' .
-                                                    $vehicle['model']
-                                            )
-                                        );
-                                        ?>
-
-                                    </span>
-
-                                <?php endif; ?>
-
-
-                                <div
-                                    style="
-                                    margin-top:4px;
-                                    color:#666;
-                                ">
-
-                                    Regjistrimi deri:
-
-                                    <strong>
-
-                                        <?php
-                                        echo date(
-                                            'd.m.Y',
-                                            strtotime(
-                                                $vehicle['registration_expiry']
-                                            )
-                                        );
-                                        ?>
-
-                                    </strong>
-
-                                </div>
-
-                            </div>
-
-
-                            <div style="text-align:right;">
-
-                                <div
-                                    style="
-                                    font-weight:700;
-                                    color:<?php echo $color; ?>;
-                                ">
-
-                                    <?php echo $message; ?>
-
-                                </div>
-
-                                <div
-                                    style="
-                                    margin-top:3px;
-                                    color:#555;
-                                ">
-
-                                    <?php echo $daysText; ?>
-
-                                </div>
-
-                            </div>
+                            <?php echo htmlspecialchars(
+                                trim(
+                                    ($vehicle['brand'] ?? '') . ' ' .
+                                        ($vehicle['model'] ?? '')
+                                ),
+                                ENT_QUOTES,
+                                'UTF-8'
+                            ); ?>
 
                         </div>
 
-                    <?php endforeach; ?>
+                        <div class="vehicle-notification-date">
 
-                </div>
+                            Regjistrimi deri:
+
+                            <strong>
+                                <?php echo $expiry->format('d.m.Y'); ?>
+                            </strong>
+
+                        </div>
+
+                        <div
+                            class="vehicle-notification-status"
+                            style="color:<?php echo $color; ?>;">
+
+                            <?php echo $message; ?>
+
+                        </div>
+
+                        <div class="vehicle-notification-days">
+                            <?php echo $daysText; ?>
+                        </div>
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            </div>
+
+            <div class="vehicle-notification-footer">
+
+                <a
+                    href="<?php echo base_url('admin/vehicles'); ?>"
+                    class="btn btn-primary btn-sm">
+
+                    <i class="fa fa-list"></i>
+                    Shiko të gjitha veturat
+
+                </a>
 
             </div>
 
         </div>
+
     </div>
 
 <?php endif; ?>
+
 
 <div
     role="search"
@@ -3165,5 +3289,89 @@ loading="lazy"
         searchInput.addEventListener('blur', removeFocus);
         searchIcon.addEventListener('focus', addFocus);
         searchIcon.addEventListener('blur', removeFocus);
+    });
+</script>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const toggle = document.getElementById(
+            'vehicleNotificationToggle'
+        );
+
+        const panel = document.getElementById(
+            'vehicleNotificationPanel'
+        );
+
+        const backdrop = document.getElementById(
+            'vehicleNotificationBackdrop'
+        );
+
+        const close = document.getElementById(
+            'vehicleNotificationClose'
+        );
+
+        if (!toggle || !panel || !close) {
+            return;
+        }
+
+        function setPanelOpen(open) {
+            panel.hidden = !open;
+            backdrop.hidden = !open;
+
+            toggle.setAttribute(
+                'aria-expanded',
+                open ? 'true' : 'false'
+            );
+        }
+
+        backdrop.addEventListener('click', function() {
+            setPanelOpen(false);
+        });
+
+        // Fillimisht i mbyllur
+        setPanelOpen(false);
+
+        // Hap / mbyll me butonin e ziles
+        toggle.addEventListener('click', function(event) {
+
+            event.stopPropagation();
+
+            setPanelOpen(panel.hidden);
+
+        });
+
+        // Mbyll me X
+        close.addEventListener('click', function() {
+
+            setPanelOpen(false);
+            toggle.focus();
+
+        });
+
+        // Mbyll kur klikon jashte panelit
+        document.addEventListener('click', function(event) {
+
+            if (
+                !panel.hidden &&
+                !panel.contains(event.target) &&
+                !toggle.contains(event.target)
+            ) {
+                setPanelOpen(false);
+            }
+
+        });
+
+        // Mbyll me Escape
+        document.addEventListener('keydown', function(event) {
+
+            if (event.key === 'Escape' && !panel.hidden) {
+                setPanelOpen(false);
+                toggle.focus();
+            }
+
+        });
+
     });
 </script>

@@ -110,7 +110,7 @@ $clientId = (int)$client['id'];
                     action="<?php echo base_url('admin/invoices/add_debt_transaction/' . $clientId); ?>">
                     <div class="form-group">
                         <label>Veprimi</label>
-                        <select name="type" class="form-control" required>
+                        <select name="type" id="debtTransactionType" class="form-control" required>
                             <option value="debt">Shto detyrimin</option>
                             <option value="payment">Zbrit detyrimin / Pagesë</option>
                         </select>
@@ -132,8 +132,9 @@ $clientId = (int)$client['id'];
                         <textarea name="description" class="form-control" rows="3"></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-success btn-block">
-                        <i class="fa fa-save"></i> Ruaj
+                    <button type="submit" id="saveDebtTransaction" class="btn btn-info btn-block">
+                        <i class="fa fa-save"></i>
+                        <span id="saveDebtTransactionText">Shto Detyrimin</span>
                     </button>
                 </form>
             </div>
@@ -173,6 +174,21 @@ $clientId = (int)$client['id'];
 </div>
 
 <script>
+    // Ndrysho ngjyren dhe tekstin e butonit sipas veprimit
+    $('#debtTransactionType').on('change', function() {
+        var saveButton = $('#saveDebtTransaction');
+        var saveButtonText = $('#saveDebtTransactionText');
+
+        saveButton.removeClass('btn-info btn-success');
+
+        if ($(this).val() === 'debt') {
+            saveButton.addClass('btn-info');
+            saveButtonText.text('Shto Detyrimin');
+        } else {
+            saveButton.addClass('btn-success');
+            saveButtonText.text('Zbrit Detyrimin');
+        }
+    }).trigger('change');
     $(document).ready(function() {
         $(document).on('click', '.debt-page-btn', function() {
             var page = $(this).data('page');

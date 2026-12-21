@@ -577,11 +577,24 @@
               <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navInvoices" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fa fa-file p-r-10 me-1" aria-hidden="true"></i>
                 FATURAT
-                <span class="ms-2 nav-badge nav-badge-danger">3</span>
+                <span class="ms-2 nav-badge nav-badge-danger">2</span>
               </a>
               <ul class="dropdown-menu" aria-labelledby="navInvoices">
                 <li><a class="dropdown-item d-flex align-items-center" href="<?php echo base_url('admin/invoices/'); ?>"><i class="fa fa-plus me-2"></i> KRIJO FATURËN</a></li>
                 <li><a class="dropdown-item d-flex align-items-center" href="<?php echo base_url('admin/invoices/created'); ?>"><i class="fa fa-file me-2"></i> FATURAT E KRIJUARA</a></li>
+              </ul>
+            </li>
+
+          <?php endif; ?>
+          <?php if (in_array($this->session->userdata('role'), ['admin'])): ?>
+            <!-- FATURAT dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navInvoices" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa fa-male" style="font-size:24px"></i>
+                KLIENTËT
+                <span class="ms-2 nav-badge nav-badge-danger">1</span>
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navInvoices">
                 <?php if (in_array($this->session->userdata('role'), ['admin'])): ?>
                   <li><a class="dropdown-item d-flex align-items-center" href="<?php echo base_url('admin/invoices/debt_invoices'); ?>"><i class="fa fa-file me-2"></i> DETYRIMET E KLIENTEVE</a></li>
                 <?php endif; ?>

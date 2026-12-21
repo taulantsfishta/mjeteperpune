@@ -596,7 +596,7 @@
               </a>
               <ul class="dropdown-menu" aria-labelledby="navInvoices">
                 <?php if (in_array($this->session->userdata('role'), ['admin'])): ?>
-                  <li><a class="dropdown-item d-flex align-items-center" href="<?php echo base_url('admin/invoices/debt_invoices'); ?>"><i class="fa fa-file me-2"></i> DETYRIMET E KLIENTEVE</a></li>
+                  <li><a class="dropdown-item d-flex align-items-center" href="<?php echo base_url('admin/invoices/debt_invoices'); ?>"><i class="fa fa-file me-2"></i> DETYRIMET E KLIENTËVE</a></li>
                 <?php endif; ?>
               </ul>
             </li>
